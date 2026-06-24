@@ -1,0 +1,79 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Rajdhani:wght@600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/starting.css" />
+</head>
+
+<body>
+  <video id="bg-video" src="../../assets/bg-starting-fco.webm" autoplay loop muted playsinline></video>
+
+  <div class="left">
+    <div class="title">STARTING SOON</div>
+    <div class="divider"></div>
+    <div class="subtitle">Welcome to my stream</div>
+  </div>
+
+  <div class="streaks" id="streaks"></div>
+
+  <div class="timer-wrap">
+    <div id="timer">05:00</div>
+  </div>
+
+  <script>
+    (function buildStreaks() {
+      const container = document.getElementById('streaks');
+      const data = [
+        { cls: 'y', w: 180, h: 4, top: 20, right: 30, rot: -42 },
+        { cls: 'y', w: 130, h: 3, top: 60, right: 10, rot: -42 },
+        { cls: 'y', w: 220, h: 5, top: 90, right: 50, rot: -42 },
+        { cls: 'y', w: 100, h: 2, top: 130, right: 20, rot: -42 },
+        { cls: 'y', w: 260, h: 6, top: 155, right: 0, rot: -42 },
+        { cls: 'y', w: 160, h: 3, top: 200, right: 70, rot: -42 },
+        { cls: 'y', w: 200, h: 4, top: 235, right: 30, rot: -42 },
+        { cls: 'y', w: 120, h: 2, top: 275, right: 55, rot: -42 },
+        { cls: 'y', w: 240, h: 5, top: 305, right: 10, rot: -42 },
+        { cls: 'y', w: 90, h: 2, top: 350, right: 40, rot: -42 },
+        { cls: 'y', w: 180, h: 4, top: 380, right: 80, rot: -42 },
+        { cls: 'y', w: 140, h: 3, top: 420, right: 20, rot: -42 },
+        { cls: 'y', w: 210, h: 5, top: 450, right: 60, rot: -42 },
+        { cls: 'p', w: 80, h: 2, top: 10, right: 150, rot: -42 },
+        { cls: 'p', w: 60, h: 2, top: 340, right: 200, rot: -42 },
+      ];
+
+      data.forEach((item) => {
+        const streak = document.createElement('div');
+        streak.className = 'streak ' + item.cls;
+        streak.style.cssText = `
+          width: ${item.w}px;
+          height: ${item.h}px;
+          top: ${item.top}px;
+          right: ${item.right}px;
+          transform: rotate(${item.rot}deg);
+        `;
+        container.appendChild(streak);
+      });
+    })();
+
+    const TOTAL_SECONDS = 5 * 60;
+    let time = TOTAL_SECONDS;
+
+    function updateTimer() {
+      const minutes = Math.floor(time / 60);
+      const seconds = time % 60;
+
+      document.getElementById('timer').textContent =
+        String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
+
+      time = time > 0 ? time - 1 : TOTAL_SECONDS;
+      setTimeout(updateTimer, 1000);
+    }
+
+    updateTimer();
+  </script>
+</body>
+
+</html>

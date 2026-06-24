@@ -1,0 +1,397 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --lime: #c8ff00;
+  --pink: #ff2f93;
+  --cyan: #42f4ff;
+  --deep: rgba(9, 7, 34, 0.88);
+  --panel: rgba(18, 14, 68, 0.78);
+  --text: #f7f7ff;
+}
+
+html,
+body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #000;
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+}
+
+#bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(128, 142, 255, 0.24), transparent 34%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.5));
+  pointer-events: none;
+}
+
+.football-field {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.3;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 2px), rgba(255, 255, 255, 0.32) calc(50% - 1px), rgba(255, 255, 255, 0.32) calc(50% + 1px), transparent calc(50% + 2px)),
+    radial-gradient(circle at 50% 50%, transparent 0 142px, rgba(255, 255, 255, 0.3) 144px 146px, transparent 148px),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.22) 0 2px, transparent 2px calc(100% - 2px), rgba(255, 255, 255, 0.22) calc(100% - 2px)),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0 2px, transparent 2px calc(100% - 2px), rgba(255, 255, 255, 0.22) calc(100% - 2px));
+  pointer-events: none;
+}
+
+.scene {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+}
+
+.fullscreen-soccer-ball {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 4;
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 12px rgba(66, 244, 255, 0.55))
+    drop-shadow(0 12px 14px rgba(0, 0, 0, 0.52));
+  animation:
+    fullBallMove 14s linear infinite alternate,
+    fullBallBounce 1.12s cubic-bezier(0.32, 0, 0.68, 1) infinite,
+    fullBallSpin 1.15s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes fullBallMove {
+  from {
+    left: 0;
+  }
+
+  to {
+    left: calc(100vw - 82px);
+  }
+}
+
+@keyframes fullBallBounce {
+  0%,
+  100% {
+    bottom: 0;
+    scale: 1.1 0.9;
+  }
+
+  46% {
+    bottom: 150px;
+    scale: 1;
+  }
+}
+
+@keyframes fullBallSpin {
+  from {
+    rotate: 0deg;
+  }
+
+  to {
+    rotate: 360deg;
+  }
+}
+
+.showdar-brand-logo {
+  position: absolute;
+  left: 54px;
+  top: 34px;
+  z-index: 4;
+  width: 180px;
+  height: auto;
+  filter:
+    drop-shadow(0 0 16px rgba(66, 244, 255, 0.5))
+    drop-shadow(0 0 18px rgba(255, 47, 147, 0.34));
+  pointer-events: none;
+}
+
+.frame {
+  position: relative;
+  background: var(--deep);
+  border: 1px solid rgba(121, 112, 255, 0.72);
+  box-shadow:
+    0 0 0 1px rgba(66, 244, 255, 0.22),
+    0 0 28px rgba(111, 99, 255, 0.34),
+    inset 0 0 36px rgba(13, 10, 54, 0.82);
+  overflow: hidden;
+}
+
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 28px;
+  z-index: 1;
+  border: 8px solid var(--lime);
+  box-shadow:
+    0 0 10px rgba(200, 255, 0, 0.95),
+    0 0 24px rgba(66, 244, 255, 0.55),
+    inset 0 0 8px rgba(200, 255, 0, 0.48);
+  animation: neonShift 7s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes neonShift {
+  0% {
+    filter: hue-rotate(0deg) brightness(1.05);
+  }
+
+  50% {
+    filter: hue-rotate(120deg) brightness(1.18);
+  }
+
+  100% {
+    filter: hue-rotate(360deg) brightness(1.05);
+  }
+}
+
+.center-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1120px;
+  height: 520px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.center-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  margin-bottom: 18px;
+  color: rgba(247, 247, 255, 0.7);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+}
+
+.headline {
+  font-family: 'Anton', sans-serif;
+  font-size: 118px;
+  line-height: 1;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: transparent;
+  background: linear-gradient(180deg, #fff 0%, #aeb1c8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 22px rgba(66, 244, 255, 0.25));
+}
+
+.subline {
+  margin-top: 22px;
+  color: #c7c8da;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+.ticker {
+  position: absolute;
+  left: 42px;
+  right: 42px;
+  bottom: 34px;
+  height: 118px;
+}
+
+.ticker::before {
+  inset: 22px 34px;
+  border-width: 6px;
+}
+
+.ticker-fill {
+  position: absolute;
+  inset: 34px 50px;
+  background:
+    linear-gradient(90deg, rgba(20, 12, 74, 0.9), rgba(148, 12, 90, 0.52), rgba(20, 12, 74, 0.9)),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.13) 0 2px, transparent 2px 38px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.1) 0 2px, transparent 2px 38px);
+}
+
+.ending .center-card {
+  width: 1240px;
+  height: 560px;
+}
+
+.ending .headline {
+  font-size: 128px;
+}
+
+.gameplay-layout {
+  width: 100%;
+  height: 100%;
+  padding: 24px 42px;
+  display: grid;
+  grid-template-columns: 1fr 430px;
+  grid-template-rows: 1fr 128px;
+  gap: 22px;
+}
+
+.game-screen {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.game-screen .source-area {
+  position: absolute;
+  inset: 26px 46px;
+  z-index: 0;
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.side-column {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  display: grid;
+  grid-template-rows: 242px 1fr 170px;
+  gap: 22px;
+}
+
+.camera,
+.chat,
+.mini-donate,
+.bottom-bar {
+  background: var(--panel);
+}
+
+.camera::before,
+.chat::before,
+.mini-donate::before,
+.bottom-bar::before {
+  inset: 22px;
+  border-width: 6px;
+}
+
+.camera .source-area,
+.chat .source-area,
+.mini-donate .source-area {
+  position: absolute;
+  inset: 34px;
+  background: rgba(4, 3, 18, 0.55);
+}
+
+.chat .source-area {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.bottom-bar {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.bottom-bar::before {
+  inset: 22px 34px;
+}
+
+.bottom-bar .source-area {
+  position: absolute;
+  inset: 34px 50px;
+  background:
+    linear-gradient(90deg, rgba(20, 12, 74, 0.9), rgba(148, 12, 90, 0.52), rgba(20, 12, 74, 0.9)),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.13) 0 2px, transparent 2px 38px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.1) 0 2px, transparent 2px 38px);
+}
+
+.camera .source-area::after,
+.chat .source-area::after,
+.mini-donate .source-area::after,
+.bottom-bar .source-area::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 0 14%, rgba(255, 255, 255, 0.08) 14% 15%, transparent 15%),
+    radial-gradient(circle at 82% 18%, rgba(200, 255, 0, 0.16), transparent 24%);
+  pointer-events: none;
+}
+
+.fc-online-layout {
+  width: 100%;
+  height: 100%;
+  padding: 36px;
+  display: grid;
+  grid-template-columns: 1416px 410px;
+  grid-template-rows: 797px 189px;
+  gap: 22px;
+}
+
+.fc-game-screen {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.fc-game-screen::before {
+  inset: 24px;
+}
+
+.fc-game-screen .source-area {
+  position: absolute;
+  inset: 38px;
+  z-index: 0;
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.fc-side-column {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  display: grid;
+  grid-template-rows: 230px 1fr;
+  gap: 22px;
+}
+
+.fc-bottom-bar {
+  grid-column: 1;
+  grid-row: 2;
+  background: var(--panel);
+}
+
+.fc-bottom-bar::before {
+  inset: 22px 34px;
+  border-width: 6px;
+}
+
+.fc-bottom-bar .source-area {
+  position: absolute;
+  inset: 34px 50px;
+  background:
+    linear-gradient(90deg, rgba(20, 12, 74, 0.9), rgba(148, 12, 90, 0.52), rgba(20, 12, 74, 0.9)),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.13) 0 2px, transparent 2px 38px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.1) 0 2px, transparent 2px 38px);
+}
+
+.fc-bottom-bar .source-area::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 0 14%, rgba(255, 255, 255, 0.08) 14% 15%, transparent 15%),
+    radial-gradient(circle at 82% 18%, rgba(200, 255, 0, 0.16), transparent 24%);
+  pointer-events: none;
+}
