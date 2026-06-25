@@ -1,0 +1,27 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: transparent;
+}
+
+.ball-overlay-soccer-ball {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 12px rgba(66, 244, 255, 0.55))
+    drop-shadow(0 12px 14px rgba(0, 0, 0, 0.52));
+  pointer-events: none;
+  user-select: none;
+}

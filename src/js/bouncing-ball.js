@@ -1,5 +1,7 @@
 (function () {
-  const ball = document.querySelector(".talking-soccer-ball, .fullscreen-soccer-ball");
+  const ball = document.querySelector(
+    ".talking-soccer-ball, .fullscreen-soccer-ball, .ball-overlay-soccer-ball"
+  );
   if (!ball) return;
 
   ball.style.animation = "none";
@@ -15,6 +17,7 @@
   let vx = SPEED_X;
   let vy = -FIXED_VY;
   let lastTime = performance.now();
+  let rotation = 0;
 
   function loop(now) {
     const dt = Math.min((now - lastTime) / 1000, 0.033);
@@ -48,6 +51,8 @@
 
     ball.style.left = x - R + "px";
     ball.style.top = y - R + "px";
+    rotation += (vx / Math.max(R, 1)) * dt * 58;
+    ball.style.transform = `rotate(${rotation}deg)`;
     requestAnimationFrame(loop);
   }
 

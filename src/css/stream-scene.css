@@ -12,6 +12,12 @@
   --main-width: 1404px;
   --main-height: 790px;
   --bottom-size: 220px;
+  --main-view-width: 1344px;
+  --main-view-height: 706px;
+  --main-frame-padding: 0px;
+  --camera-view-width: 342px;
+  --camera-view-height: 180px;
+  --camera-frame-padding: 12px;
   --panel: rgba(19, 16, 72, 0.78);
   --panel-deep: rgba(8, 6, 32, 0.88);
   --line: rgba(120, 111, 255, 0.9);
@@ -161,7 +167,21 @@ body {
 }
 
 .main .source-area {
-  inset: 44px 76px 42px;
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  width: var(--main-view-width);
+  height: var(--main-view-height);
+  transform: translate(-50%, -50%);
+}
+
+.main::before {
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--main-view-width) + var(--main-frame-padding) * 2);
+  height: calc(var(--main-view-height) + var(--main-frame-padding) * 2);
+  transform: translate(-50%, -50%);
 }
 
 .right-column {
@@ -194,6 +214,25 @@ body {
 .donate .source-area {
   inset: 34px;
   background: rgba(4, 3, 18, 0.55);
+}
+
+.camera .source-area {
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  width: var(--camera-view-width);
+  height: var(--camera-view-height);
+  background: #05050d;
+  transform: translate(-50%, -50%);
+}
+
+.camera::before {
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--camera-view-width) + var(--camera-frame-padding) * 2);
+  height: calc(var(--camera-view-height) + var(--camera-frame-padding) * 2);
+  transform: translate(-50%, -50%);
 }
 
 .chat .source-area {
